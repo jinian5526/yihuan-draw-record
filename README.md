@@ -13,13 +13,15 @@
 
 ## 截图
 
-| 抽卡总结 | 卡片展示 |
-|:---:|:---:|
-| ![抽卡总结](docs/screenshots/01-summary.jpg) | ![卡片展示](docs/screenshots/02-cards.jpg) |
-| **数据导入** | **设置** |
-| ![数据导入](docs/screenshots/03-import.jpg) | ![设置](docs/screenshots/04-settings.jpg) |
-| **应用图标** | |
-| ![应用图标](docs/screenshots/05-icon.png) | |
+<table>
+<tr>
+<td align="center"><b>抽卡总结</b><br><img src="docs/screenshots/01-summary.jpg" width="155"></td>
+<td align="center"><b>卡片展示</b><br><img src="docs/screenshots/02-cards.jpg" width="155"></td>
+<td align="center"><b>数据导入</b><br><img src="docs/screenshots/03-import.jpg" width="155"></td>
+<td align="center"><b>设置</b><br><img src="docs/screenshots/04-settings.jpg" width="155"></td>
+<td align="center"><b>应用图标</b><br><img src="docs/screenshots/05-icon.png" width="155"></td>
+</tr>
+</table>
 
 ## 功能
 
