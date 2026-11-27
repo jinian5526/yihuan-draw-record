@@ -4,6 +4,13 @@
 
 > 本项目为非官方个人兴趣项目，与《异环》游戏官方及任何关联公司无关。
 
+## 下载
+
+- **Android APK**：[v1.1.3](https://github.com/jinian5526/yihuan-draw-record/releases/download/v1.1.3/yihuan-draw-record-v1.1.3.apk)（公开版本，不含任何个人抽卡记录）
+- **单文件网页版**：直接用浏览器打开 [`app/index.html`](app/index.html) 即可，无需安装
+
+所有历史版本见 [Releases](https://github.com/jinian5526/yihuan-draw-record/releases)。
+
 ## 功能
 
 - **抽卡总结**：总抽数、平均出金、欧皇等级、近期评价、四列统计（限定池每 S 级 / 常驻池每 S 级 / 弧盘池每 up / 总 S 级数）
