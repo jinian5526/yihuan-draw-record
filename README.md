@@ -13,15 +13,13 @@
 
 ## 截图
 
-以下截图中的 UID、姓名与抽卡数据已做遮挡处理，仅展示界面效果。
-
 | 抽卡总结 | 卡片展示 |
 |:---:|:---:|
 | ![抽卡总结](docs/screenshots/01-summary.jpg) | ![卡片展示](docs/screenshots/02-cards.jpg) |
 | **数据导入** | **设置** |
 | ![数据导入](docs/screenshots/03-import.jpg) | ![设置](docs/screenshots/04-settings.jpg) |
-| **液态玻璃** | **应用图标** |
-| ![液态玻璃](docs/screenshots/05-glass.jpg) | ![应用图标](docs/screenshots/06-icon.jpg) |
+| **应用图标** | |
+| ![应用图标](docs/screenshots/05-icon.png) | |
 
 ## 功能
 
