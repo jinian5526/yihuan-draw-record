@@ -1,0 +1,27 @@
+# 构建产物
+android/build/
+android/keystore/
+*.apk
+*.aab
+*.dex
+*.class
+
+# 本机 SDK / JDK（体积大且非项目源码）
+android/sdk/
+sdk/
+
+# 隐私与工作区文件
+.workbuddy/
+*.jks
+*.keystore
+*.log
+.DS_Store
+Thumbs.db
+
+# 原始美术素材（版权归原作者，不随源码分发）
+tools/art/
+*.webp
+
+# Python
+__pycache__/
+*.pyc
