@@ -6,8 +6,11 @@
 
 ## 下载
 
-- **Android APK**：[v1.1.3](https://github.com/jinian5526/yihuan-draw-record/releases/download/v1.1.3/yihuan-draw-record-v1.1.3.apk)（公开版本，不含任何个人抽卡记录）
+- **Windows 安装包**：[v1.1.4 Setup](https://github.com/jinian5526/yihuan-draw-record/releases/download/v1.1.4/yihuan-draw-record-setup-v1.1.4.exe)
+- **Android APK**：[v1.1.4](https://github.com/jinian5526/yihuan-draw-record/releases/download/v1.1.4/yihuan-draw-record-v1.1.4.apk)
 - **单文件网页版**：直接用浏览器打开 [`app/index.html`](app/index.html) 即可，无需安装
+
+两个安装包均为公开版本，不含任何个人抽卡记录。
 
 所有历史版本见 [Releases](https://github.com/jinian5526/yihuan-draw-record/releases)。
 
@@ -26,7 +29,7 @@
 ## 功能
 
 - **抽卡总结**：总抽数、平均出金、欧皇等级、近期评价、四列统计（限定池每 S 级 / 常驻池每 S 级 / 弧盘池每 up / 总 S 级数）
-- **卡片展示**：按头像网格浏览每次出货，支持自定义角色 / 弧盘头像（上传裁剪、自动铺金底）
+- **卡片展示**：按头像网格浏览每次出货，支持抽卡记录排序（默认时间由近到远，可切换反向）；支持自定义角色 / 弧盘头像（上传裁剪、自动铺金底）
 - **版本统计**：内置版本表 + 可自行追加版本，自动按日期归档
 - **数据导入 / 备份**：录入抽卡记录、自定义头像、新增版本；JSON 备份导出与导入；支持撤回与保存
 - **个性化**：深浅色 / 跟随系统、8 套纯色背景、自定义背景图与开屏图（可裁剪）、主题色、透明度、渐变、实验性液态玻璃
