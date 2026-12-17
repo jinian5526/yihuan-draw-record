@@ -311,6 +311,12 @@ window.__BG_TONES = [
   .sub-tabs button { position: relative; border: 0; background: none; font-family: inherit; padding: 6px 11px 9px; font-size: 13.5px; color: var(--tx3); cursor: pointer; }
   .sub-tabs button.active { color: var(--gold-text); font-weight: 800; }
   .sub-tabs button.active::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -1px; height: 2px; background: var(--gold-text); border-radius: 2px; }
+  .sub-tabs .sort-btn { margin-left: auto; margin-bottom: 4px; padding: 2px 7px; border: 1px solid var(--ln); border-radius: 999px; background: var(--sf-raised); color: var(--gold-text); font-size: 10.5px; font-weight: 700; line-height: 1.4; white-space: nowrap; flex: none; }
+  .sub-tabs .sort-btn:active { filter: brightness(1.2); }
+  @media (max-width: 385px) {
+    .sub-tabs button { padding: 6px 7px 9px; font-size: 12.5px; }
+    .sub-tabs .sort-btn { font-size: 10px; padding: 2px 6px; }
+  }
 
   .hint { font-size: 11.5px; color: var(--tx3); margin-bottom: 10px; line-height: 1.5; }
   .hint b { color: var(--gold-text); font-weight: 800; font-size: 13px; }
@@ -1923,6 +1929,7 @@ function dateValue(d) {
 const TABS = ['抽卡总结','卡片展示','版本统计','数据导入'];
 let activeMain = 0;
 let activePool = 0;
+let sortNewestFirst = true;   /* 抽卡记录排序：默认最新在前，点一下切换为最早在前 */
 let formPool = 'limited';
 let editing = null;
 let toastTimer = null;
@@ -3007,12 +3014,17 @@ function gridHTML(pool) {
   }).join('') + '</div>';
 }
 function poolRowsHTML(pool) {
-  const rs = rows(pool);
-  if (!rs.length) return '<div class="hint muted">这个池还没有记录，去「数据导入」添加吧。</div>';
+  let list = rows(pool);
+  if (!list.length) return '<div class="hint muted">这个池还没有记录，去「数据导入」添加吧。</div>';
   const pity = pityOf(pool);
   let cumulative = 0;
-  return rs.map((r, i) => {
-    cumulative += Number(r[2]);
+  list = list.map(function (r) { cumulative += Number(r[2]); return { r: r, cum: cumulative }; });
+  if (sortNewestFirst) {
+    list = list.slice().sort(function (a, b) { return dateOrd(b.r[0]) - dateOrd(a.r[0]); });
+  }
+  return list.map((it, i) => {
+    const r = it.r;
+    const cumulative = it.cum;
     const w = Math.min(100, Math.max(7, Number(r[2]) / pity * 100));
     let extra;
     if (pool === 'arc') {
@@ -3059,7 +3071,8 @@ function summaryPage() {
   html += '<section class="card">' +
     '<div class="sub-tabs">' + POOLS.map((p, i) =>
       '<button class="' + (i === activePool ? 'active' : '') + '" data-p="' + i + '">' + p.name + '</button>'
-    ).join('') + '</div>' +
+    ).join('') +
+    '<button type="button" class="sort-btn" id="sortToggle">' + (sortNewestFirst ? '排序：最新在前 ↓' : '排序：最早在前 ↑') + '</button></div>' +
     '<div class="hint">' + hints[activePool] + '　共 ' + s.n + ' 条记录。</div>' +
     poolRowsHTML(POOLS[activePool].key) + '</section>';
   return html;
@@ -3326,9 +3339,11 @@ function renderContent() {
   if (activeMain === 2) el.innerHTML = versionsPage();
   if (activeMain === 3) el.innerHTML = importPage();
 
-  el.querySelectorAll('.sub-tabs button').forEach(btn => {
+  el.querySelectorAll('.sub-tabs button[data-p]').forEach(btn => {
     btn.addEventListener('click', () => { activePool = Number(btn.dataset.p); renderContent(); animateContent(); });
   });
+  const sortBtn = el.querySelector('#sortToggle');
+  if (sortBtn) sortBtn.addEventListener('click', () => { sortNewestFirst = !sortNewestFirst; renderContent(); });
   const toggleBtn = el.querySelector('#出货开关');
   if (toggleBtn) toggleBtn.addEventListener('click', () => { gridExpanded = !gridExpanded; renderContent(); });
   bindImportEvents(el);
